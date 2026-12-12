@@ -159,6 +159,31 @@ services:
       - .env
     entrypoint: [ 'yarn' , 'srd:dev' ]
 
+  pribehyimperiasrd:
+    image: srd-node
+    user: "${DOCKER_UID}:${DOCKER_GID}"
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    volumes:
+      - ./package.json:/var/www/html/package.json
+      - ./yarn.lock:/var/www/html/yarn.lock
+      - ./node_modules:/var/www/html/node_modules
+      - ./source/pribehyimperiasrd/README.md:/var/www/html/srd/README.md
+      - ./source/pribehyimperiasrd/pravidla:/var/www/html/srd/pravidla
+      - ./source/pribehyimperiasrd/img:/var/www/html/srd/img
+      - ./vuepress2_template/.vuepress:/var/www/html/srd/.vuepress
+      - ./vuepress2_template/tools.js:/var/www/html/srd/.vuepress/tools.js
+      - ./vuepress2_template/pribehyimperiasrd_config.js:/var/www/html/srd/.vuepress/srd_config.js
+      - ./vuepress2_template/pribehyimperiasrd_color.scss:/var/www/html/srd/.vuepress/styles/srdcolor.scss
+      - ./builds/pribehyimperiasrd/public:/var/www/html/srd/.vuepress/dist
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    env_file:
+      - .env
+    entrypoint: [ 'yarn' , 'srd:dev' ]
+
   preparedata:
     image: srd-node
     user: "${DOCKER_UID}:${DOCKER_GID}"

@@ -30,6 +30,9 @@ dev-srd: cache-clear ## dev server srd
 dev-sr6srd: cache-clear ## dev server sr6srd
 	docker compose up sr6srd
 
+dev-pribehyimperiasrd: cache-clear ## dev server pribehyimperiasrd
+	docker compose up pribehyimperiasrd
+
 build-fatesrd: ## build fatesrd
 	docker compose run --rm --entrypoint "yarn srd:build" fatesrd
 
@@ -47,6 +50,9 @@ build-srd: ## build srd
 
 build-sr6srd: ## build sr6srd
 	docker compose run --rm --entrypoint "yarn srd:build" sr6srd
+
+build-pribehyimperiasrd: ## build pribehyimperiasrd
+	docker compose run --rm --entrypoint "yarn srd:build" pribehyimperiasrd
 
 pack-dnd5esrd: ## Pack dnd5esrd
 	docker compose run --rm pack dnd5esrd DEPLOY_VERSION_DND5ESRD
@@ -66,9 +72,12 @@ pack-srd: ## Pack srd
 pack-sr6srd: ## Pack sr6srd
 	docker compose run --rm pack sr6srd DEPLOY_VERSION_SR6SRD
 
-build: build-fatesrd build-dnd5esrd build-awsrd build-drd2srd build-srd build-sr6srd ## build all
+pack-pribehyimperiasrd: ## Pack pribehyimperiasrd
+	docker compose run --rm pack pribehyimperiasrd DEPLOY_VERSION_PRIBEHYIMPERIASRD
 
-pack: pack-fatesrd pack-dnd5esrd pack-awsrd pack-drd2srd pack-srd pack-sr6srd ## pack all
+build: build-fatesrd build-dnd5esrd build-awsrd build-drd2srd build-srd build-sr6srd build-pribehyimperiasrd ## build all
+
+pack: pack-fatesrd pack-dnd5esrd pack-awsrd pack-drd2srd pack-srd pack-sr6srd pack-pribehyimperiasrd ## pack all
 
 down:
 	docker compose down
@@ -101,4 +110,7 @@ upload-srd: ## upload live srd
 upload-sr6srd: ## upload live sr6srd
 	rclone copy builds/sr6srd-${DEPLOY_VERSION_SR6SRD}.zip deployment-d20-cz: --progress
 
-upload: upload-dnd5esrd upload-fatesrd upload-awsrd upload-drd2srd upload-srd upload-sr6srd ## upload live all
+upload-pribehyimperiasrd: ## upload live pribehyimperiasrd
+	rclone copy builds/pribehyimperiasrd-${DEPLOY_VERSION_PRIBEHYIMPERIASRD}.zip deployment-d20-cz: --progress
+
+upload: upload-dnd5esrd upload-fatesrd upload-awsrd upload-drd2srd upload-srd upload-sr6srd upload-pribehyimperiasrd ## upload live all

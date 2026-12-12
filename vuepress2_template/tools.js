@@ -69,6 +69,10 @@ module.exports = {
             text: 'Shadowrun 6e',
             link: 'http://sr6srd.d20.cz',
         };
+        let pribehyimperiasrd = {
+            text: 'Příběhy Impéria',
+            link: 'http://pribehyimperiasrd.d20.cz',
+        };
         let children = [];
         if (actualSrd !== 'fatesrd') {
             children.push(fatesrd)
@@ -84,6 +88,9 @@ module.exports = {
         }
         if (actualSrd !== 'sr6srd') {
             children.push(sr6srd)
+        }
+        if (actualSrd !== 'pribehyimperiasrd') {
+            children.push(pribehyimperiasrd)
         }
         return {
             text: 'Další SRD',

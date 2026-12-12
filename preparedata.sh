@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-for Item in fatesrd dnd5esrd srd awsrd drd2srd sr6srd ;
+for Item in fatesrd dnd5esrd srd awsrd drd2srd sr6srd pribehyimperiasrd ;
   do
     echo $Item
     rm -rf source/$Item

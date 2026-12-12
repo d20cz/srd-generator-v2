@@ -31,6 +31,10 @@ let config = {
                     text: 'Shadowrun 6e',
                     link: 'http://sr6srd.d20.cz',
                 },
+                {
+                    text: 'Příběhy Impéria',
+                    link: 'http://pribehyimperiasrd.d20.cz',
+                },
             ]
         },
         {
@@ -75,6 +79,10 @@ let config = {
                     {
                         text: 'Shadowrun 6e',
                         link: 'http://sr6srd.d20.cz',
+                    },
+                    {
+                        text: 'Příběhy Impéria',
+                        link: 'http://pribehyimperiasrd.d20.cz',
                     },
                 ]
             },

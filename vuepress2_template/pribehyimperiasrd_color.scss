@@ -1,0 +1,29 @@
+:root {
+  --vp-c-accent: #86622a;
+  --vp-c-accent-bg: #a8803f;
+  --vp-c-accent-hover: #a8803f;
+
+    --card-bg-color: rgba(0, 0, 0, 0.02);
+    --card-border-color: #86622a;
+    --card-red-border-color: #ff8282;
+    --card-blue-border-color: #0686d9;
+    --card-green-border-color: #77e047;
+}
+
+[data-theme='dark'] {
+    --vp-c-accent: #c9a45c;
+    --vp-c-accent-bg: #86622a;
+    --vp-c-accent-hover: #c9a45c;
+
+    --card-bg-color: rgba(0, 0, 0, 0.2);
+    --card-border-color: #a8803f;
+
+    --card-red-border-color: #d24949;
+    --card-blue-border-color: #2690c7;
+    --card-green-border-color: #4b8f2f;
+}
+
+.search-box {
+    --search-input-width: 14rem;
+    --search-result-width: 30rem;
+}
